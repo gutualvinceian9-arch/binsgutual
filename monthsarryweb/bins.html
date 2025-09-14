@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Monthsary ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffd6e0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .heart, .rose {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    .heart { color: red; }
+    .rose { color: #ff4d6d; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .envelope {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 280px;
+      height: 180px;
+      background: #ffb6c1;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      overflow: hidden;
+      perspective: 1000px;
+      transition: transform 0.3s;
+    }
+
+    .envelope:hover { transform: translate(-50%, -50%) scale(1.05); }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ff9eb5;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      transform-origin: top;
+      transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 2;
+      box-shadow: inset 0 0 15px rgba(255,255,255,0.4);
+    }
+
+    .flap:hover::after {
+      content: "✨";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      animation: sparkle 1s infinite;
+    }
+
+    @keyframes sparkle {
+      0%,100% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+    }
+
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) rotateX(0deg);
+      width: 85%;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      text-align: center;
+      line-height: 1.5;
+      font-size: 14px;
+      z-index: 1;
+      overflow: hidden;
+      transition: top 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55), transform 1.2s;
+    }
+
+    .letter.open { top: 5%; transform: translateX(-50%) rotateX(5deg); }
+    .letter p span { opacity: 0; display: inline-block; transition: opacity 0.3s; }
+
+    .envelope.open .flap { transform: rotateX(180deg); }
+  </style>
+</head>
+<body>
+
+  <!-- Envelope -->
+  <div class="envelope" onclick="toggleEnvelope(this)">
+    <div class="flap"></div>
+    <div class="letter">
+      <p id="loveText">You are the best part of my life.<br>Thank you for loving me every day.<br>I will always love you! ❤️</p>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="Aking Pahinga - Dro Perez ft. I-ghie (Sped Up Version).mp3" autoplay loop></audio>
+
+  <script>
+    function createFloatingElement(type) {
+      const elem = document.createElement("div");
+      elem.classList.add(type);
+      elem.innerHTML = type === "heart" ? "❤️" : "🌹";
+      elem.style.left = Math.random() * 100 + "vw";
+      elem.style.fontSize = (Math.random() * 20 + 15) + "px";
+      elem.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      elem.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(elem);
+      setTimeout(() => elem.remove(), 5000);
+    }
+
+    setInterval(() => createFloatingElement("heart"), 500);
+    setInterval(() => createFloatingElement("rose"), 1500);
+
+    function toggleEnvelope(envelope) {
+      const letter = envelope.querySelector('.letter');
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        letter.classList.add('open');
+        showText(letter.querySelector('p'));
+      } else {
+        letter.classList.remove('open');
+        letter.querySelector('p').innerHTML = letter.querySelector('p').textContent;
+      }
+    }
+
+    function showText(p) {
+      const text = p.textContent;
+      p.innerHTML = '';
+      for (let char of text) {
+        const span = document.createElement('span');
+        span.textContent = char;
+        p.appendChild(span);
+      }
+      let i = 0;
+      const interval = setInterval(() => {
+        const spans = p.querySelectorAll('span');
+        if (i < spans.length) { spans[i].style.opacity = 1; i++; }
+        else clearInterval(interval);
+      }, 50);
+    }
+  </script>
+</body>
+</html>
